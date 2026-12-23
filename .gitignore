@@ -1,0 +1,8 @@
+.env
+.env.*
+/build/
+/dist/
+/node_modules/
+target/
+test_snapshots/
+*.secret
