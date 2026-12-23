@@ -1,0 +1,635 @@
+/* Linen, indigo thread on the front, madder red behind. System fonts only. */
+:root {
+  --linen: #e9e1cd;
+  --paper: #fbf7ec;
+  --ink: #2c2620;
+  --soft: #6b6052;
+  --indigo: #23467a;
+  --madder: #b0303a;
+  --moss: #3f6b45;
+  --wood: #b07d48;
+  --wood-dark: #835a30;
+  --rule: #cdbf9f;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    17px/1.5 'Iowan Old Style',
+    'Palatino Linotype',
+    Palatino,
+    Georgia,
+    serif;
+  background-color: var(--linen);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(120 100 70 / 7%) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgb(120 100 70 / 7%) 0 1px, transparent 1px 4px);
+}
+
+header,
+main,
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dashed var(--madder);
+}
+
+header p {
+  margin: 0;
+}
+
+.brand a {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--indigo);
+  text-decoration: none;
+}
+
+.tagline {
+  color: var(--soft);
+  font-style: italic;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+a {
+  color: var(--indigo);
+}
+
+nav a[aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--madder);
+}
+
+h2 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.intro p {
+  margin: 0;
+  max-width: 42rem;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--wood-dark);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #fff;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.primary,
+button.flip {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+button.primary:hover:not(:disabled),
+button.flip:hover:not(:disabled) {
+  background: #1b3862;
+}
+
+button.flip {
+  font-size: 1.2rem;
+  padding: 0.55rem 2.2rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--madder);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.5rem;
+  color: var(--soft);
+}
+
+.status[data-state='failed'] {
+  padding: 0.75rem 1rem;
+  border-left: 5px solid var(--madder);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.status[data-state='busy']::after {
+  content: ' 🪡';
+}
+
+/* The samplers */
+
+.turn,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.verdict {
+  margin: 0.75rem 0;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.verdict.same {
+  border-left: 5px solid var(--moss);
+}
+
+.verdict.differ {
+  border-left: 5px solid var(--madder);
+}
+
+.verdict.backs {
+  border-left: 5px solid var(--indigo);
+}
+
+.verdict p,
+.verdict ul {
+  margin: 0;
+}
+
+.samplers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+
+.sampler {
+  text-align: center;
+}
+
+.flipper {
+  display: grid;
+  perspective: 900px;
+  max-width: 24rem;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.back-face {
+  transform: rotateY(180deg);
+}
+
+.turned .flipper {
+  transform: rotateY(180deg);
+}
+
+.sewn {
+  margin: 0.25rem 0;
+  color: var(--soft);
+}
+
+.sewn b {
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.crossings,
+.order {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem auto;
+  max-width: 24rem;
+  text-align: left;
+}
+
+.crossings li,
+.order li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.crossings li.diagonal {
+  color: var(--madder);
+  font-weight: 700;
+}
+
+.from-to {
+  font-variant-numeric: tabular-nums;
+}
+
+.kind {
+  margin-left: auto;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+/* Inside a hoop */
+
+.hoop {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wood {
+  fill: var(--wood);
+  stroke: var(--wood-dark);
+  stroke-width: 2;
+}
+
+.cloth {
+  fill: #f6f0df;
+  stroke: var(--wood-dark);
+  stroke-width: 1.5;
+}
+
+.back .cloth {
+  fill: #ece3ca;
+}
+
+.screw {
+  fill: #9a9184;
+}
+
+.hole {
+  fill: #b9aa86;
+}
+
+.axis {
+  font:
+    7px ui-monospace,
+    Menlo,
+    monospace;
+  fill: var(--soft);
+  text-anchor: middle;
+}
+
+.stitch {
+  stroke: var(--indigo);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1.5px 0.8px rgb(0 0 0 / 30%));
+}
+
+.stitch.odd {
+  stroke: var(--madder);
+}
+
+.stitch-ghost {
+  stroke: var(--indigo);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.16;
+}
+
+.name {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #f6f0df;
+  stroke-width: 2.5px;
+}
+
+.crossing {
+  stroke: var(--moss);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 7 4;
+}
+
+.crossing.diagonal {
+  stroke: var(--madder);
+  stroke-width: 4.5;
+  stroke-dasharray: none;
+}
+
+.stay {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 2;
+}
+
+.end {
+  font:
+    700 8px ui-monospace,
+    Menlo,
+    monospace;
+  fill: var(--madder);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #ece3ca;
+  stroke-width: 3px;
+}
+
+/* The needle's order: each crossing appears after the one before it. */
+.turned .hop {
+  animation: sewn 0.35s ease-out both;
+}
+
+.hop.h0 {
+  animation-delay: 0.9s;
+}
+.hop.h1 {
+  animation-delay: 1.25s;
+}
+.hop.h2 {
+  animation-delay: 1.6s;
+}
+.hop.h3 {
+  animation-delay: 1.95s;
+}
+.hop.h4 {
+  animation-delay: 2.3s;
+}
+.hop.h5 {
+  animation-delay: 2.65s;
+}
+.hop.h6 {
+  animation-delay: 3s;
+}
+.hop.h7 {
+  animation-delay: 3.35s;
+}
+.hop.h8,
+.hop.h9,
+.hop.h10,
+.hop.h11,
+.hop.h12,
+.hop.h13,
+.hop.h14,
+.hop.h15,
+.hop.h16,
+.hop.h17,
+.hop.h18,
+.hop.h19,
+.hop.h20,
+.hop.h21,
+.hop.h22,
+.hop.h23,
+.hop.h24 {
+  animation-delay: 3.7s;
+}
+
+@keyframes sewn {
+  from {
+    opacity: 0;
+  }
+}
+
+.hoop.dimmed [data-crossing] {
+  opacity: 0.18;
+  animation: none;
+}
+
+.hoop.dimmed [data-crossing].lit {
+  opacity: 1;
+}
+
+/* Drawing: all 64 holes show, so threads and names are finer. */
+
+.board .stitch {
+  stroke-width: 4;
+}
+
+.board .name {
+  font-size: 8px;
+}
+
+.editor .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.hint {
+  min-height: 1.5rem;
+  margin: 0.5rem 0;
+  color: var(--madder);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+
+.column {
+  text-align: center;
+}
+
+.board {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.board .target {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.board .target:hover {
+  fill: rgb(35 70 122 / 18%);
+}
+
+.board .target:focus-visible {
+  outline: none;
+  stroke: var(--madder);
+  stroke-width: 2;
+}
+
+.board .target.started {
+  fill: rgb(176 48 58 / 30%);
+  stroke: var(--madder);
+  stroke-width: 2;
+}
+
+.order li button {
+  padding: 0 0.5rem;
+}
+
+.order li .from-to {
+  margin-right: auto;
+}
+
+.empty {
+  color: var(--soft);
+}
+
+/* Records */
+
+.evidence {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.15rem 1rem;
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--rule);
+  background: var(--paper);
+  font-size: 0.9rem;
+}
+
+.evidence dt {
+  color: var(--soft);
+}
+
+.evidence dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+code {
+  font-size: 0.85em;
+}
+
+.open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.open input {
+  flex: 1;
+  min-width: 12rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+}
+
+.form-note {
+  color: var(--madder);
+}
+
+footer {
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+  font-size: 0.85rem;
+  color: var(--soft);
+  border-top: 1px solid var(--rule);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 34rem) {
+  nav {
+    margin-left: 0;
+  }
+
+  .evidence {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipper,
+  .turned .hop {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* A handout: both sides of both samplers, flat. */
+@media print {
+  body {
+    background: #fff;
+    font-size: 12pt;
+  }
+
+  nav,
+  footer,
+  button,
+  .open,
+  .status,
+  .evidence {
+    display: none !important;
+  }
+
+  .flipper {
+    display: block;
+    transform: none !important;
+  }
+
+  .face,
+  .back-face {
+    transform: none;
+    backface-visibility: visible;
+    break-inside: avoid;
+  }
+
+  .face svg {
+    max-width: 7cm;
+    margin: 0 auto;
+  }
+
+  .hop {
+    animation: none !important;
+  }
+
+  .samplers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .crossings[hidden],
+  .verdict.backs[hidden] {
+    display: block !important;
+  }
+}

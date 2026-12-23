@@ -1,0 +1,35 @@
+{
+  "name": "thread-ferry",
+  "version": "1.0.0",
+  "description": "Flip two matching embroidery samplers and see where the thread travelled, checked by a Soroban contract on Stellar Testnet.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-web.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test": "npm run build && node --test \"build/tests/*.test.js\" && node build/tests/ui.js",
+    "test:live": "npm run build && node build/tests/live.js",
+    "verify": "npm run build && node build/scripts/verify.js",
+    "build:contract": "stellar contract build --manifest-path contract/Cargo.toml --locked --out-dir build/wasm",
+    "deploy": "npm run build && npm run build:contract && node build/scripts/deploy.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}
