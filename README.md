@@ -130,8 +130,9 @@ stellar contract invoke --id CONTRACT_ID --network testnet --source-account ACCO
 - One strand per sampler, sewn continuously; no ending off and starting again.
 - Stitches that cross are drawn flat; which thread lies on top is not modelled.
 - The contract compares what it is given, not a photograph of real embroidery.
-- A published comparison is kept for 90 days from its last publication, and the
-  deployment for about 150 days. A Testnet reset removes both.
+- A published comparison is kept for 90 days, and publishing it again renews it
+  once fewer than 60 remain. The deployment is kept for about 150 days from 23
+  December 2026. A Testnet reset removes both.
 - The page trusts the public RPC server it reads from. It is not a light client.
 - Publishing uses a throwaway key, so a record does not identify its publisher.
 

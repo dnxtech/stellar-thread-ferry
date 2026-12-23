@@ -288,7 +288,7 @@ function publishedPage(id: string) {
           ...(transaction
             ? [
                 [
-                  'Published by',
+                  'Your transaction',
                   explorer('tx', transaction, `transaction ${short(transaction)}`),
                 ] as [string, Node],
               ]
