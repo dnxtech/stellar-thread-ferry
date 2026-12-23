@@ -1,4 +1,4 @@
-**Video:** not uploaded yet (add the URL here)
+**[▶ Download the demo video (1:58, narrated, MP4)](docs/demo.mp4?raw=true)**
 
 # Thread Ferry
 
