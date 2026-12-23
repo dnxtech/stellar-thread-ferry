@@ -1,7 +1,7 @@
 /**
- * Publishes the contract code and the original teaching edition to Testnet, then
- * records both in deployment.json and README.md. Run it again after a Testnet
- * reset.
+ * Publishes the contract code, the original teaching edition and the
+ * cross-stitch example to Testnet, then records them in deployment.json and
+ * README.md. Run it again after a Testnet reset.
  *
  *   npm run deploy
  *
@@ -12,9 +12,9 @@ import { Address, hash, Keypair, Operation, rpc, SorobanDataBuilder } from '@ste
 import { readFile, writeFile } from 'node:fs/promises';
 import { codeKey, instanceKey, readContract, type Deployment } from '../src/core/chain.js';
 import { TESTNET } from '../src/core/config.js';
-import { ORIGINAL } from '../src/core/examples.js';
+import { CROSS_ROW, ORIGINAL } from '../src/core/examples.js';
 import { orderValue, toHex } from '../src/core/model.js';
-import { fundWithFriendbot, submit } from '../src/core/publish.js';
+import { fundWithFriendbot, publishComparison, submit } from '../src/core/publish.js';
 
 const LEDGERS_PER_DAY = 17_280;
 /** Keep the deployment live this long, comfortably past judging. */
@@ -58,6 +58,9 @@ const extension = await submit(
 );
 console.log(`  extend  ${extension.hash}`);
 
+const example = await publishComparison(server, keypair, contractId, CROSS_ROW);
+console.log(`example   ${example.id}\n  publish ${example.txHash}`);
+
 const deployment: Deployment = {
   network: TESTNET.passphrase,
   contractId,
@@ -65,6 +68,8 @@ const deployment: Deployment = {
   uploadTx: upload.hash,
   createTx: created.hash,
   createLedger: created.result.ledger,
+  exampleId: example.id,
+  exampleTx: example.txHash,
   deployer: keypair.publicKey(),
   deployedAt: new Date(created.result.createdAt * 1000).toISOString(),
 };
@@ -86,6 +91,8 @@ const block = `<!-- deployment:start -->
 | Code (Wasm SHA-256) | \`${wasmHash}\` |
 | Upload transaction | ${link('tx', upload.hash)} |
 | Creation transaction | ${link('tx', created.hash)} |
+| Published cross-stitch example (ID) | \`${example.id}\` |
+| Its publishing transaction | ${link('tx', example.txHash)} |
 <!-- deployment:end -->`;
 const readme = await readFile('README.md', 'utf8');
 const marked = /<!-- deployment:start -->[\s\S]*<!-- deployment:end -->/;

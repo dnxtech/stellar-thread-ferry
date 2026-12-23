@@ -38,6 +38,9 @@ export interface Deployment {
   uploadTx: string;
   createTx: string;
   createLedger: number;
+  /** The cross-stitch example, published when the contract was deployed. */
+  exampleId: string;
+  exampleTx: string;
   deployer: string;
   deployedAt: string;
 }

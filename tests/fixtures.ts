@@ -24,6 +24,8 @@ export const DEPLOYMENT: Deployment = {
   uploadTx: '1'.repeat(64),
   createTx: '2'.repeat(64),
   createLedger: 900,
+  exampleId: '3'.repeat(64),
+  exampleTx: '4'.repeat(64),
   deployer: StrKey.encodeEd25519PublicKey(new Uint8Array(32).fill(9)),
   deployedAt: '2026-12-23T00:00:00.000Z',
 };
