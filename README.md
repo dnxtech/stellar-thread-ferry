@@ -1,4 +1,8 @@
-**[▶ Download the demo video (1:58, narrated, MP4)](docs/demo.mp4?raw=true)**
+**Demo video (1:58, narrated)**
+
+https://github.com/user-attachments/assets/7a423cc4-b3f4-41c8-a8d7-282c6fa7c671
+
+[Download the MP4](docs/demo.mp4?raw=true)
 
 # Thread Ferry
 
